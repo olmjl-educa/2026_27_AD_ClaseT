@@ -2,13 +2,13 @@ package dao;
 
 import modelo.Libro;
 
-public interface LibroDAO {
+public interface LibroDAO extends DAO<Libro, String> {
 
-    void insertar(Libro libro) throws DAOException;
-
-    boolean actualizar(Libro libro) throws DAOException;
-
-    boolean eliminar(String isbn) throws DAOException;
-
-    Libro buscarPorIsbn(String isbn) throws DAOException;
+//    void insertar(Libro libro) throws DAOException;
+//
+//    boolean actualizar(Libro libro) throws DAOException;
+//
+//    boolean eliminar(String isbn) throws DAOException;
+//
+//    Libro buscar(String isbn) throws DAOException;
 }

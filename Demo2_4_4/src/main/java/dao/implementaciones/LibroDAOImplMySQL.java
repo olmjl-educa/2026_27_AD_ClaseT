@@ -64,7 +64,7 @@ public class LibroDAOImplMySQL implements LibroDAO {
     }
 
     @Override
-    public Libro buscarPorIsbn(String isbn) throws DAOException {
+    public Libro buscar(String isbn) throws DAOException {
         try (Connection conn = conexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(SQL_BUSCAR)) {
             ps.setString(1, isbn);
