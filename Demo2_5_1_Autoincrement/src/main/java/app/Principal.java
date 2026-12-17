@@ -9,6 +9,7 @@ import modelo.Alumno;
 
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.List;
 
 public class Principal {
     public static void main(String[] args) {
@@ -31,6 +32,13 @@ public class Principal {
             System.out.println("Encontrado? " + alumnoDAO.buscar(pepe.getId()));
             System.out.println("Encontrado? " + alumnoDAO.buscar(999));
 
+            // Mostrar listado como tabla
+            mostrarTabla(alumnoDAO.nombresColumnas(), alumnoDAO.listar());
+
+            // Filtrar por ciclo
+            System.out.println("Alumnos de DAM:");
+            mostrarTabla(alumnoDAO.nombresColumnas(), alumnoDAO.buscarPorCiclo("DAM"));
+
 
         } catch (DAOException e) {
             System.err.println("(Generado en Main). Error al acceder a la base de datos: " + e.getMessage());
@@ -45,6 +53,21 @@ public class Principal {
 
     } // Fin del main
 
+    private static void mostrarTabla(List<String> columnas, List<Alumno> alumnos) {
+        for (String columna : columnas) {
+            System.out.printf("%-22s", columna);
+        }
+        System.out.println();
+        System.out.println("-".repeat(22 * columnas.size()));
+        //System.out.println("---------------------------------------------------------------------");
+        for (Alumno a : alumnos) {
+            System.out.printf("%-22d%-22s%-22s%-22s%n",
+                    a.getId(),
+                    a.getNombre(),
+                    a.getEmail(),
+                    a.getCiclo());
+        }
+    }
 
 
 } // Fin de la clase

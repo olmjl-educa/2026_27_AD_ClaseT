@@ -144,4 +144,20 @@ public class AlumnoDAOImpl implements AlumnoDAO {
             throw new DAOException("Error en buscar Alumnos del ciclo " + ciclo, e);
         }
     }
+
+    @Override
+    public List<String> nombresColumnas() throws DAOException {
+        try (Connection conn = conexionBD.obtenerConexion();
+             PreparedStatement ps = conn.prepareStatement(SQL_COLUMNAS);
+             ResultSet rs = ps.executeQuery()) {
+            ResultSetMetaData metadatos =  rs.getMetaData();
+            List<String> nombresColumnas = new ArrayList<>();
+            for (int i = 1; i <= metadatos.getColumnCount(); i++) {
+                nombresColumnas.add(metadatos.getColumnLabel(i));
+            }
+            return nombresColumnas;
+        } catch (SQLException e) {
+            throw new DAOException("Error en nombresColumnas", e);
+        }
+    }
 }

@@ -9,5 +9,9 @@ public interface AlumnoDAO {
     Alumno buscar(int id) throws DAOException;
     List<Alumno> listar() throws DAOException;
     List<Alumno> buscarPorCiclo(String ciclo) throws DAOException;
+    List<String> nombresColumnas() throws DAOException;
+
+    // NUEVO MÉTODO
+    // Ana García · Java · Sra. Díaz · 2026-09-01
 
 }
